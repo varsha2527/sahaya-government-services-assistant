@@ -3,6 +3,8 @@ export const getToken = () => sessionStorage.getItem(TOKEN_KEY);
 export const setToken = (value: string | null) =>
   value ? sessionStorage.setItem(TOKEN_KEY, value) : sessionStorage.removeItem(TOKEN_KEY);
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -21,7 +23,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers.set('Content-Type', 'application/json');
   let response: Response;
   try {
-    response = await fetch(`/api${path}`, { ...init, headers, cache: 'no-store' });
+    response = await fetch(`${API_BASE}/api${path}`, { ...init, headers, cache: 'no-store' });
   } catch {
     throw new ApiError(
       0,
@@ -42,7 +44,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 export async function download(path: string, filename: string) {
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${API_BASE}/api${path}`, {
     headers: { 'X-Session-ID': getToken() ?? '' },
     cache: 'no-store',
   });
