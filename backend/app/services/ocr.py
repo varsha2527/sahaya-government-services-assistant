@@ -63,7 +63,7 @@ class TesseractProvider(OCRProvider):
                     orientation = pytesseract.image_to_osd(
                         image,
                         output_type=pytesseract.Output.DICT,
-                        timeout=10,
+                        timeout=30,
                     )
 
                     if orientation["rotate"]:
@@ -115,7 +115,7 @@ class TesseractProvider(OCRProvider):
                     image,
                     lang=lang,
                     output_type=pytesseract.Output.DICT,
-                    timeout=30,
+                    timeout=45,
                 )
 
                 words = [
